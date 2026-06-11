@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <h1>Student Performance Report</h1>
+
+    <a href="/students">Back to Records</a>
+
+    <hr>
+
+    <div class="report-card">
+
+        <h2>{{ student[1] }}</h2>
+
+        <div class="report-info">
+
+            <p><b>Student ID:</b> {{ student[0] }}</p>
+
+            <p><b>Grade:</b> {{ student[8] }}</p>
+
+            <p><b>Maths:</b> {{ student[2] }}</p>
+
+            <p><b>Science:</b> {{ student[3] }}</p>
+
+            <p><b>English:</b> {{ student[4] }}</p>
+
+            <p><b>Python:</b> {{ student[5] }}</p>
+
+            <p><b>Total:</b> {{ student[6] }}</p>
+            
+            <p><b>Rank:</b> {{ rank }}</p>
+
+            <p><b>Percentage:</b> {{ student[7] }}%</p>
+
+        </div>
+
+    </div>
+    <br><br>
+
+      <a href="/student_pdf/{{ student[0] }}">
+         <button>
+          Download Progress Report PDF
+          </button>
+      </a>
+
+    <hr>
+
+    <div class="charts-container">
+
+        <div class="chart-box">
+            <h2>Bar Chart</h2>
+            <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h2>Pie Chart</h2>
+            <canvas id="pieChart"></canvas>
+        </div>
+
+    </div>
+
+    <script>
+
+        const subjects = [
+            "Maths",
+            "Science",
+            "English",
+            "Python"
+        ];
+
+        const marks = [
+            {{ student[2] }},
+            {{ student[3] }},
+            {{ student[4] }},
+            {{ student[5] }}
+        ];
+
+        new Chart(
+            document.getElementById("barChart"),
+            {
+                type: "bar",
+
+                data: {
+                    labels: subjects,
+
+                    datasets: [{
+                        label: "Marks",
+                        data: marks
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            }
+        );
+
+        new Chart(
+            document.getElementById("pieChart"),
+            {
+                type: "pie",
+
+                data: {
+                    labels: subjects,
+
+                    datasets: [{
+                        data: marks
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

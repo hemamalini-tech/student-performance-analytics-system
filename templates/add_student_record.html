@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student Record</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <h1>Add Student Record</h1>
+
+    <a href="/">Dashboard</a>
+    <a href="/students">View Students</a>
+
+    <hr>
+
+    <form action="/save" method="POST">
+
+        <p>
+            Student ID
+            <input type="number" name="student_id" required>
+        </p>
+
+        <p>
+            Student Name
+            <input type="text" name="student_name" required>
+        </p>
+
+        <p>
+            Maths
+            <input type="number" name="maths" required>
+        </p>
+
+        <p>
+            Science
+            <input type="number" name="science" required>
+        </p>
+
+        <p>
+            English
+            <input type="number" name="english" required>
+        </p>
+
+        <p>
+            Python
+            <input type="number" name="python" required>
+        </p>
+
+        <button type="submit">
+            Save Student
+        </button>
+
+    </form>
+
+</body>
+</html>

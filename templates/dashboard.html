@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Performance Analytics System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <h1>Student Performance Analytics System</h1>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/add">Add Student</a>
+        <a href="/students">View Students</a>
+    </nav>
+
+    <hr>
+
+    <h2>Dashboard</h2>
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p>{{ total_students }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Average Percentage</h3>
+            <p>{{ average_percentage }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Grade A Students</h3>
+            <p>{{ top_students }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Top Performer</h3>
+            <p>{{ topper[0] }}</p>
+            <small>{{ topper[1] }}%</small>
+        </div>
+
+        <div class="card">
+            <h3>Needs Improvement</h3>
+            <p>{{ lowest[0] }}</p>
+            <small>{{ lowest[1] }}%</small>
+        </div>
+
+        <div class="card">
+            <h3>Pass Percentage</h3>
+            <p>{{ pass_percentage }}%</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>Top 5 Students</h2>
+
+    <table border="1">
+
+        <tr>
+            <th>Rank</th>
+            <th>Student Name</th>
+            <th>Percentage</th>
+        </tr>
+
+        {% for student in top5_students %}
+
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}%</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <hr>
+
+    <h2>Subject Average Marks</h2>
+
+    <table border="1">
+
+        <tr>
+            <th>Subject</th>
+            <th>Average Marks</th>
+        </tr>
+
+        <tr>
+            <td>Maths</td>
+            <td>{{ subject_avg[0]|round(2) }}</td>
+        </tr>
+
+        <tr>
+            <td>Science</td>
+            <td>{{ subject_avg[1]|round(2) }}</td>
+        </tr>
+
+        <tr>
+            <td>English</td>
+            <td>{{ subject_avg[2]|round(2) }}</td>
+        </tr>
+
+        <tr>
+            <td>Python</td>
+            <td>{{ subject_avg[3]|round(2) }}</td>
+        </tr>
+
+    </table>
+
+    <hr>
+
+    <h2>Grade Distribution Chart</h2>
+
+    <div style="width:500px; margin:auto;">
+        <canvas id="gradeChart"></canvas>
+    </div>
+
+    <script>
+
+        const grades = {{ grades|tojson }};
+        const counts = {{ counts|tojson }};
+
+        new Chart(
+            document.getElementById("gradeChart"),
+            {
+                type: "pie",
+
+                data: {
+                    labels: grades,
+
+                    datasets: [{
+                        data: counts
+                    }]
+                },
+
+                options: {
+                    responsive: true
+                }
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

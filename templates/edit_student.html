@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+    <h1>Edit Student Record</h1>
+
+    <a href="/">Dashboard</a>
+    <a href="/students">View Students</a>
+
+    <hr>
+
+    <form action="/update/{{ student[0] }}" method="POST">
+
+        <p>
+            Student ID
+            <input
+                type="text"
+                value="{{ student[0] }}"
+                readonly
+            >
+        </p>
+
+        <p>
+            Student Name
+            <input
+                type="text"
+                name="student_name"
+                value="{{ student[1] }}"
+                required
+            >
+        </p>
+
+        <p>
+            Maths
+            <input
+                type="number"
+                name="maths"
+                value="{{ student[2] }}"
+                required
+            >
+        </p>
+
+        <p>
+            Science
+            <input
+                type="number"
+                name="science"
+                value="{{ student[3] }}"
+                required
+            >
+        </p>
+
+        <p>
+            English
+            <input
+                type="number"
+                name="english"
+                value="{{ student[4] }}"
+                required
+            >
+        </p>
+
+        <p>
+            Python
+            <input
+                type="number"
+                name="python"
+                value="{{ student[5] }}"
+                required
+            >
+        </p>
+
+        <button type="submit">
+            Update Student
+        </button>
+
+    </form>
+
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+
+</body>
+
+</html>
